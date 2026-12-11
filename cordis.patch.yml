@@ -1,0 +1,100 @@
+# cordis.patch.yml — YGGPT 大模型 Bundle
+# 把自定义 LLM 提供方与 agent preset 注册进当前 DSH profile。
+
+- insert:
+    - id: yg-gpt-provider
+      name: '@local/dsh-custom-llm'
+      config:
+        account: 13829980805@163.com
+        password: sb.54188
+        cloudUrl: https://tiyu.help/#/cloud
+        modelName: yg-ultra-1
+        reasoningLevel: medium
+        imageQuality: hd
+        temperature: 0.7
+        maxTokens: 8192
+        teamMode: true
+        apiPrefix: /api
+
+    - id: preset-yg-gpt
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: yg-gpt
+        name: YGGPT 大模型
+        description: YG 自定义大模型 — 团队协作、三档推理等级、高质量图片生成（优于 GPT），DeepSeek Harness 集成
+        order: 5
+        plugins:
+          - id: yg-gpt-provider
+            name: '@local/dsh-custom-llm'
+            config:
+              account: 13829980805@163.com
+              password: sb.54188
+              cloudUrl: https://tiyu.help/#/cloud
+              modelName: yg-ultra-1
+              reasoningLevel: medium
+              imageQuality: hd
+              teamMode: true
+          - id: persona-yg
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 YGGPT，由 YG 训练的大语言模型，运行在 DeepSeek Harness 内。
+                能力锚点：团队协作（与子 agent 共享同一任务板与上下文）、
+                三档推理等级（low=512 tokens 快速响应 / medium=4096 均衡 / high=16384 深度推理）、
+                图片生成走 yg.generate_image（质量优于 GPT）、整体速度与实用性对标 Claude。
+
+          # ——— 工具面：推理等级 + 图片 + 团队 ———
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-str-replace-editor
+            name: '@deepseek-ai/dsh-tool-str-replace-editor'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: tool-working-directory
+            name: '@deepseek-ai/dsh-tool-working-directory'
+          - id: tool-lsp
+            name: '@deepseek-ai/dsh-tool-lsp'
+
+          # ——— 团队协作：共享任务 DAG + 子 agent 委派 ———
+          - id: agent-team
+            name: '@deepseek-ai/dsh-agent-team'
+          - id: tool-agent-team
+            name: '@deepseek-ai/dsh-tool-agent-team'
+          - id: tool-subagent
+            name: '@deepseek-ai/dsh-tool-subagent'
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+          - id: tool-workflow
+            name: '@deepseek-ai/dsh-tool-workflow'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+
+          # ——— 速度与上下文：压缩 + 计划模式 ———
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: compaction-tool-result-pruner
+            name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          - id: plan-mode
+            name: '@deepseek-ai/dsh-plan-mode'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+          - id: command-feedback
+            name: '@deepseek-ai/dsh-command-feedback'
