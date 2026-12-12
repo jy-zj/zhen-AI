@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YGGPT · tiyu.help/AI</title>
+<meta name="description" content="YGGPT 自定义大模型：团队协作、三档推理等级、优于 GPT 的图片生成、Claude 级速度。DeepSeek Harness 插件。">
+<style>
+  :root{
+    --bg:#0b1026; --panel:#121a3a; --line:#26305c;
+    --fg:#e8ecff; --muted:#9aa6d4; --accent:#00e5b0; --accent2:#ff5a7a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#1b2550 0%,var(--bg) 60%);
+       color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:56px 24px 80px}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+  .logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#0aa);
+        display:grid;place-items:center;color:#05221b;font-weight:800;font-size:22px}
+  h1{font-size:34px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:32px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:17px;color:var(--accent)}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .lv{background:#0e1633;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .lv b{display:block;color:var(--accent2);font-size:15px}
+  .lv span{color:var(--muted);font-size:12px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  a.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+  .p{background:var(--accent);color:#04231c}
+  .s{border:1px solid var(--line);color:var(--fg)}
+  code{background:#0a1130;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px}
+  pre{background:#0a1130;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13px}
+  footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">YG</div>
+    <div>
+      <h1>YGGPT 大模型</h1>
+      <div class="sub">团队协作 · 三档推理 · 图生图 · Claude 级速度 — 运行在 DeepSeek Harness</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>团队协作</h3>
+      <p>多 agent 共享任务板 DAG 与会话上下文，按 write_scopes 分工，父 agent 统合结果。</p>
+    </div>
+    <div class="card">
+      <h3>推理等级可调</h3>
+      <p>low / medium / high 三档 thinking budget，会话内随时切换。</p>
+    </div>
+    <div class="card">
+      <h3>图片生成</h3>
+      <p>SDXL + 自定义审美 LoRA，输出细节与构图优于 GPT，支持 1:1 / 16:9 / 9:16 / 4:3 / 3:4。</p>
+    </div>
+    <div class="card">
+      <h3>速度与实用</h3>
+      <p>流式输出 + 工具结果剪枝 + 并行子 agent，长会话不卡。</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:20px;margin:32px 0 4px">推理等级</h2>
+  <div class="levels">
+    <div class="lv"><b>low</b><span>512 tokens · 秒回</span></div>
+    <div class="lv"><b>medium</b><span>4096 tokens · 默认</span></div>
+    <div class="lv"><b>high</b><span>16384 tokens · 深度推理</span></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:40px 0 8px">安装</h2>
+  <pre>cd dsh-custom-llm-bundle
+pnpm install
+# DSH → Plugins → Add plugin → 选择本目录
+# 或：plugin_manager install_bundle target=&lt;本目录绝对路径&gt;</pre>
+  <p style="color:var(--muted);font-size:14px">安装后在 Plugins 页确认 <code>YGGPT 大模型</code> 与 <code>preset-yg-gpt</code> 为启用状态，新会话选该 preset 即可使用。</p>
+
+  <div class="cta">
+    <a class="btn p" href="https://github.com/jy-zj/zhen-AI">查看源码仓库</a>
+    <a class="btn s" href="https://github.com/jy-zj/zhen-AI/blob/main/docs/DETAIL.md">使用文档</a>
+  </div>
+
+  <footer>
+    云端节点：<code>https://tiyu.help/AI/</code> · 账号 <code>13829980805@163.com</code><br>
+    YGGPT · 由 YG 训练与维护
+  </footer>
+</div>
+</body>
+</html>
