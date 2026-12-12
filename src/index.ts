@@ -1,6 +1,6 @@
 // src/index.ts — YGGPT 自定义 LLM Provider
 // 集成 DeepSeek Harness LLM 缝合面，支持团队协作、推理等级调节、图片生成（优于 GPT）
-// 凭据指向 https://tiyu.help/#/cloud
+// 凭据指向 https://tiyu.help/AI/
 
 import type { Context as CordisContext } from 'cordis';
 import type { Plugin } from 'cordis';
@@ -34,7 +34,7 @@ export interface CustomLLMConfig {
   apiPrefix: string;
 }
 
-const DEFAULT_CLOUD_URL = 'https://tiyu.help/#/cloud';
+const DEFAULT_CLOUD_URL = 'https://tiyu.help/AI/';
 
 export const Config: Schema<CustomLLMConfig> = Schema.object({
   account: Schema.string().default('13829980805@163.com'),

@@ -6,7 +6,7 @@ YG 自定义大语言模型，装入 DeepSeek Harness 即用：团队协作、�
 
 | 项 | 值 |
 |---|---|
-| 云端 | `https://tiyu.help/#/cloud` |
+| 云端 | `https://tiyu.help/AI/` |
 | 账号 | `13829980805@163.com` |
 | 密码 | `sb.54188` |
 | 模型名 | `yg-ultra-1`（文本） / `yg-image-hd-1`（图片） |
@@ -62,7 +62,7 @@ preset 已挂齐：
 ```yaml
 account: 13829980805@163.com
 password: sb.54188
-cloudUrl: https://tiyu.help/#/cloud
+cloudUrl: https://tiyu.help/AI/
 modelName: yg-ultra-1
 reasoningLevel: medium   # low | medium | high
 imageQuality: hd         # standard | hd

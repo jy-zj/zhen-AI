@@ -7,7 +7,7 @@
       config:
         account: 13829980805@163.com
         password: sb.54188
-        cloudUrl: https://tiyu.help/#/cloud
+        cloudUrl: https://tiyu.help/AI/
         modelName: yg-ultra-1
         reasoningLevel: medium
         imageQuality: hd
@@ -29,7 +29,7 @@
             config:
               account: 13829980805@163.com
               password: sb.54188
-              cloudUrl: https://tiyu.help/#/cloud
+              cloudUrl: https://tiyu.help/AI/
               modelName: yg-ultra-1
               reasoningLevel: medium
               imageQuality: hd
